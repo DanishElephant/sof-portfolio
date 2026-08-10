@@ -12,7 +12,7 @@ int Monster::getHp() const {
     return hp;
 }
 
-int Monster::getStrength const {
+int Monster::getStrength() const {
     return strength;
 }
 
