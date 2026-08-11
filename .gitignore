@@ -1,0 +1,9 @@
+# Ignorer alt
+*
+
+# Tillad specifikke filtyper 
+!*.cpp
+!*.h
+!*.md
+!CMakeLists.txt
+!.gitignore
