@@ -12,6 +12,10 @@ int Monster::getHp() const {
     return hp;
 }
 
+int Monster::getFullHp() const {
+    return fullHp;
+}
+
 int Monster::getStrength() const {
     return strength;
 }
@@ -23,6 +27,9 @@ bool Monster::isAlive() const {
 
 void Monster::takeDamage(int damage) {
     hp -= damage;
+    if (hp < 0) {
+        hp = 0;
+    }
 }
 
 void Monster::restoreHp() {

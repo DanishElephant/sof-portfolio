@@ -15,6 +15,7 @@ class Monster {
 
         std::string getName() const;
         int getHp() const;
+        int getFullHp() const;
         int getStrength() const;
 
         bool isAlive() const;
