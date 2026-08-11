@@ -22,26 +22,24 @@ void Character::replaceMonster(int idx, Monster m) {
 }
 
 bool Character::hasAliveMonsters() const {
-    for (const Monster& monster : team) {
-        if (monster.isAlive()) {
-            return true;
-        }
-    }
-    return false;
+    return !team.empty();
 }
 
-Monster* Character::getActiveMonster() {
-    for (Monster& monster : team) {
-        if (monster.isAlive()) {
-            return &monster;
-        }
+Monster& Character::getActiveMonster() {
+    return team[0];
+}
+
+void Character::eraseActiveMonster() {
+    if (!team.empty()) {
+        team.erase(team.begin());
     }
-    return nullptr;
 }
 
 void Character::printTeam() const {
     for (int i = 0; i < team.size(); ++i) {
-        std::cout << i + 1 << ". " << team[i].getName() << " (HP: " << team[i].getHp() << ", Strength: " << team[i].getStrength() << ")" << std::endl;
+        std::cout << i + 1 << ". " << team[i].getName() 
+                  << " (HP: " << team[i].getHp() << "/" << team[i].getFullHp()
+                  << ", Strength: " << team[i].getStrength() << ")" << std::endl;
     }
 }
 

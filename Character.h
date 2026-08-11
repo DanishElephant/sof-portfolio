@@ -17,7 +17,8 @@ class Character {
         void addMonster(Monster m);
         void replaceMonster(int idx, Monster m);
         bool hasAliveMonsters() const;
-        Monster* getActiveMonster();
+        Monster& getActiveMonster();
+        void eraseActiveMonster();
         void printTeam() const;
         int getTeamSize() const;
 };
