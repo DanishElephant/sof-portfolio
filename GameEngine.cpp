@@ -68,7 +68,9 @@ void GameEngine::adventureMenu() {
     while (player->hasAliveMonsters()) {
         std::cout << "Choose an enemy to fight against:\n";
         for (int i = 0; i < enemyPool.size(); ++i) {
-            std::cout << i + 1 << ". " << enemyPool[i].getName() << "\n";
+            std::cout << i + 1 << ". " << enemyPool[i].getName() 
+                      << " (HP: " << enemyPool[i].getHp() 
+                      << ", Strength: " << enemyPool[i].getStrength() << ")\n";
         }
         std::cout << "0. Exit to Main Menu\n";
     
@@ -90,30 +92,34 @@ void GameEngine::adventureMenu() {
 }
 
 void GameEngine::combatLoop(Monster enemy) {
-    std::cout << "\nFight against " << enemy.getName() << " begins!\n";
+    std::cout << "\nFight against " << enemy.getName() << " (HP: " << enemy.getHp() << ", Strength: " << enemy.getStrength() << ") begins!\n";
     
     bool isPlayerTurn = (rand() % 2 == 0); // Tilfældig start
     if (isPlayerTurn) std::cout << "Your turn!\n";
     else std::cout << "Enemy's turn!\n";
 
     while (enemy.isAlive() && player->hasAliveMonsters()) {
-        Monster* activeMonster = player->getActiveMonster();
+        Monster& activeMonster = player->getActiveMonster();
         
         if (isPlayerTurn) {
-            std::cout << activeMonster->getName() << " attacks and deals " << activeMonster->getStrength() << " damage!\n";
-            enemy.takeDamage(activeMonster->getStrength());
+            std::cout << activeMonster.getName() << " attacks and deals " << activeMonster.getStrength() << " damage!\n";
+            enemy.takeDamage(activeMonster.getStrength());
+            std::cout << enemy.getName() << " HP is now " << enemy.getHp() << "/" << enemy.getFullHp() << "\n";
 
             if (!enemy.isAlive()) {
                 std::cout << "You defeated " << enemy.getName() << "!\n";
                 captureMonster(enemy);
             }
         } else {
-            std::cout << enemy.getName() << " attacks your " << activeMonster->getName() << " and deals " << enemy.getStrength() << " damage!\n";
-            activeMonster->takeDamage(enemy.getStrength());
-            if (!activeMonster->isAlive()) {
-                std::cout << "Your monster " << activeMonster->getName() << " was defeated!\n";
+            std::cout << enemy.getName() << " attacks your " << activeMonster.getName() << " and deals " << enemy.getStrength() << " damage!\n";
+            activeMonster.takeDamage(enemy.getStrength());
+            std::cout << activeMonster.getName() << " HP is now " << activeMonster.getHp() << "/" << activeMonster.getFullHp() << "\n";
+
+            if (!activeMonster.isAlive()) {
+                std::cout << "Your monster " << activeMonster.getName() << " was defeated!\n";
+                player->eraseActiveMonster();
                 if (player->hasAliveMonsters()) {
-                    std::cout << "You send " << player->getActiveMonster()->getName() << " in!\n";
+                    std::cout << "You send " << player->getActiveMonster().getName() << " in!\n";
                 }
             }
         }
@@ -126,7 +132,7 @@ void GameEngine::captureMonster(Monster enemy) {
     std::cout << "Do you want to add " << enemy.getName() << " to your team? (Y/N): ";
     std::cin >> choice;
     
-    if (choice == 'Y') {
+    if (choice == 'Y' || choice == 'y') {
         enemy.restoreHp();
         if (player->getTeamSize() < 4) {
             player->addMonster(enemy);
