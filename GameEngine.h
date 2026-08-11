@@ -7,7 +7,7 @@
 class GameEngine {
 private:
     Character* player;
-    std::vector<Monster> enemyDatabase;
+    std::vector<Monster> enemyPool;
     
     void initEnemies();
     void mainMenu();

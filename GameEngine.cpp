@@ -16,7 +16,7 @@ GameEngine::~GameEngine() {
 
 
 void GameEngine::initEnemies() {
-    enemyDatabase = {
+    enemyPool = {
         Monster("Horse", 4, 1),
         Monster("Weak Goblin", 4, 2),
         Monster("Strong Goblin", 8, 3),
@@ -67,18 +67,18 @@ void GameEngine::adventureMenu() {
     std::cout << "\n--- ADVENTURE ---\n";
     while (player->hasAliveMonsters()) {
         std::cout << "Choose an enemy to fight against:\n";
-        std::cout << "0. Go to Main Menu\n";
-        for (int i = 0; i < enemyDatabase.size(); ++i) {
-            std::cout << i + 1 << ". " << enemyDatabase[i].getName() << "\n";
+        for (int i = 0; i < enemyPool.size(); ++i) {
+            std::cout << i + 1 << ". " << enemyPool[i].getName() << "\n";
         }
+        std::cout << "0. Exit to Main Menu\n";
     
         int choice;
         std::cout << "Choice: ";
         std::cin >> choice;
 
         if (choice == 0) break;
-        if (choice > 0 && choice <= enemyDatabase.size()) {
-            combatLoop(enemyDatabase[choice - 1]);
+        if (choice > 0 && choice <= enemyPool.size()) {
+            combatLoop(enemyPool[choice - 1]);
         } else {
             std::cout << "Invalid choice.\n";
         }
@@ -102,6 +102,11 @@ void GameEngine::combatLoop(Monster enemy) {
         if (isPlayerTurn) {
             std::cout << activeMonster->getName() << " attacks and deals " << activeMonster->getStrength() << " damage!\n";
             enemy.takeDamage(activeMonster->getStrength());
+
+            if (!enemy.isAlive()) {
+                std::cout << "You defeated " << enemy.getName() << "!\n";
+                captureMonster(enemy);
+            }
         } else {
             std::cout << enemy.getName() << " attacks your " << activeMonster->getName() << " and deals " << enemy.getStrength() << " damage!\n";
             activeMonster->takeDamage(enemy.getStrength());
@@ -113,11 +118,6 @@ void GameEngine::combatLoop(Monster enemy) {
             }
         }
         isPlayerTurn = !isPlayerTurn; // Skift tur
-    }
-
-    if (!enemy.isAlive()) {
-        std::cout << "You defeated " << enemy.getName() << "!\n";
-        captureMonster(enemy);
     }
 }
 
