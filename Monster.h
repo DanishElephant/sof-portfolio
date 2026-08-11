@@ -7,6 +7,7 @@ class Monster {
     private:
         std::string name;
         int hp;
+        int fullHp;
         int strength;
 
     public:
@@ -18,6 +19,7 @@ class Monster {
 
         bool isAlive() const;
         void takeDamage(int damage);
+        void restoreHp();
 };
 
 #endif

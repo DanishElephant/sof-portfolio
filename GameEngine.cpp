@@ -127,6 +127,7 @@ void GameEngine::captureMonster(Monster enemy) {
     std::cin >> choice;
     
     if (choice == 'Y') {
+        enemy.restoreHp();
         if (player->getTeamSize() < 4) {
             player->addMonster(enemy);
             std::cout << enemy.getName() << " was added to your team!\n";
